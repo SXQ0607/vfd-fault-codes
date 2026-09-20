@@ -1,0 +1,13 @@
+{
+  "id": "mn1gvlh2rq6o",
+  "version": "0.0.7",
+  "contentOss": "muse_skill/mn1gvlh2rq6o/mu2dpqnzxlk753.json",
+  "formatVersion": 1,
+  "filePaths": [
+    "SKILL.md",
+    "assets/appwrite.ts",
+    "references/appwrite-contract.md",
+    "references/cloud-functions.md",
+    "scripts/validate_appwrite_artifacts.mjs"
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "databaseId": "qmuse-app-db",
+  "projectAlias": "default",
+  "tables": [
+    {
+      "tableId": "user_fault_codes",
+      "name": "用户补充故障码",
+      "columns": [
+        {
+          "key": "brandId",
+          "type": "string",
+          "size": 64,
+          "comment": "品牌标识",
+          "required": true
+        },
+        {
+          "key": "seriesId",
+          "type": "string",
+          "size": 64,
+          "comment": "系列标识",
+          "required": true
+        },
+        {
+          "key": "faultCode",
+          "type": "string",
+          "size": 32,
+          "comment": "故障代码",
+          "required": true
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "size": 128,
+          "comment": "故障名称",
+          "required": true
+        },
+        {
+          "key": "severity",
+          "type": "string",
+          "size": 16,
+          "comment": "严重等级",
+          "required": true
+        },
+        {
+          "key": "reaction",
+          "type": "string",
+          "size": 64,
+          "comment": "系统反应",
+          "required": false
+        },
+        {
+          "key": "causes",
+          "type": "string",
+          "size": 1000,
+          "comment": "可能原因，竖线分隔",
+          "required": false
+        },
+        {
+          "key": "checks",
+          "type": "string",
+          "size": 1000,
+          "comment": "排查步骤，竖线分隔",
+          "required": false
+        },
+        {
+          "key": "params",
+          "type": "string",
+          "size": 500,
+          "comment": "相关参数，竖线分隔",
+          "required": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_brand_series",
+          "type": "key",
+          "attributes": ["brandId", "seriesId"]
+        },
+        {
+          "key": "idx_fault_code",
+          "type": "key",
+          "attributes": ["faultCode"]
+        }
+      ]
+    },
+    {
+      "tableId": "community_posts",
+      "name": "社区求助帖",
+      "columns": [
+        {
+          "key": "title",
+          "type": "string",
+          "size": 200,
+          "comment": "标题",
+          "required": true
+        },
+        {
+          "key": "brand",
+          "type": "string",
+          "size": 64,
+          "comment": "品牌",
+          "required": true
+        },
+        {
+          "key": "faultCode",
+          "type": "string",
+          "size": 32,
+          "comment": "故障代码",
+          "required": false
+        },
+        {
+          "key": "content",
+          "type": "string",
+          "size": 2000,
+          "comment": "正文",
+          "required": true
+        },
+        {
+          "key": "contact",
+          "type": "string",
+          "size": 200,
+          "comment": "联系方式",
+          "required": false
+        },
+        {
+          "key": "resolved",
+          "type": "boolean",
+          "comment": "是否已解决",
+          "required": false,
+          "default": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_brand",
+          "type": "key",
+          "attributes": ["brand"]
+        }
+      ]
+    }
+  ]
+}
